@@ -1,0 +1,192 @@
+{
+  "chapter": 45,
+  "title": "Agentic Zero-Trust Assurance Platform",
+  "concept": "Capstones III & IV — Agentic MCP Platform and Zero-Trust MCP Platform",
+  "domain": "Agentic Enterprise Security",
+  "policy": "PRD only no autonomous production deployment or implementation code is included.",
+  "entities": [
+    "Agent",
+    "workload identity",
+    "tool",
+    "action",
+    "risk score",
+    "policy decision",
+    "approval",
+    "evidence"
+  ],
+  "capabilities": [
+    {
+      "name": "agent_identity",
+      "description": "Agent identity",
+      "server": "primary"
+    },
+    {
+      "name": "risk_assessment",
+      "description": "risk assessment",
+      "server": "primary"
+    },
+    {
+      "name": "policy_decision",
+      "description": "policy decision",
+      "server": "primary"
+    },
+    {
+      "name": "approval_workflow",
+      "description": "approval workflow",
+      "server": "primary"
+    },
+    {
+      "name": "runtime_assurance_evidence",
+      "description": "runtime assurance evidence",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "zero_trust-review",
+  "records": [
+    {
+      "id": "c8b65cd0-3c7b-4cdd-a4f7-9fa8a9136dfd",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Agent / synthetic alpha",
+      "kind": "Agent",
+      "data": {
+        "agent_reference": "synthetic-agent-alpha",
+        "controls": {
+          "workload_identity_specified": true,
+          "scoped_tools": true,
+          "approval_required": true,
+          "evidence_plan": true
+        }
+      }
+    },
+    {
+      "id": "c2add8b3-a1f5-4190-b070-efda0b8a5bfe",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Agent / synthetic beta",
+      "kind": "Agent",
+      "data": {
+        "agent_reference": "synthetic-agent-alpha",
+        "controls": {
+          "workload_identity_specified": true,
+          "scoped_tools": true,
+          "approval_required": true,
+          "evidence_plan": true
+        }
+      }
+    },
+    {
+      "id": "6901774b-805e-401d-ba90-9ec6f7053ee0",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Agent / synthetic alpha",
+      "kind": "Agent",
+      "data": {
+        "agent_reference": "synthetic-agent-alpha",
+        "controls": {
+          "workload_identity_specified": true,
+          "scoped_tools": true,
+          "approval_required": true,
+          "evidence_plan": true
+        }
+      }
+    },
+    {
+      "id": "d26c0fcb-8a7d-4cea-9726-020be674e69c",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Agent / synthetic beta",
+      "kind": "Agent",
+      "data": {
+        "agent_reference": "synthetic-agent-alpha",
+        "controls": {
+          "workload_identity_specified": true,
+          "scoped_tools": true,
+          "approval_required": true,
+          "evidence_plan": true
+        }
+      }
+    }
+  ],
+  "example_parameters": {
+    "risk_score": 40,
+    "human_approved": true
+  },
+  "denied_parameters": {
+    "risk_score": 90,
+    "human_approved": true
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "risk_score": {
+        "type": "integer",
+        "default": 40,
+        "minimum": 0,
+        "maximum": 100
+      },
+      "human_approved": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "agent_reference": {
+        "type": "string"
+      },
+      "controls": {
+        "type": "object",
+        "properties": {
+          "workload_identity_specified": {
+            "type": "boolean"
+          },
+          "scoped_tools": {
+            "type": "boolean"
+          },
+          "approval_required": {
+            "type": "boolean"
+          },
+          "evidence_plan": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "workload_identity_specified",
+          "scoped_tools",
+          "approval_required",
+          "evidence_plan"
+        ]
+      }
+    },
+    "required": [
+      "agent_reference",
+      "controls"
+    ]
+  },
+  "ui_port": 5218,
+  "api_port": 8045,
+  "accent": "#9d4c32",
+  "personas": [
+    "AI platform owner",
+    "security architect",
+    "risk officer",
+    "business approver"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication.",
+    "Specification/review companion only; the capstone PRD-only boundary is preserved."
+  ]
+}

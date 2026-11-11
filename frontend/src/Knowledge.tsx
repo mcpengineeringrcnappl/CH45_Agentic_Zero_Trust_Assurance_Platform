@@ -1,0 +1,18 @@
+import { ArrowRight, Check, RotateCcw } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import type { Profile } from './api';
+import { Flow } from './components';
+import { learning, type Topic } from './learning';
+
+export function Knowledge({profile}:{profile:Profile}) {
+  const {topic='about'}=useParams(); const item=learning(profile).find(item=>item.slug===topic);
+  if(!item) return <h1>Topic not found</h1>;
+  return <article className="knowledge"><header className="page-heading"><div><span className="eyebrow">Knowledge Base / Chapter {profile.chapter}</span><h1>{item.label}</h1></div></header><div className="learning-intro"><span className="eyebrow">{profile.domain}</span><h2>{item.title}</h2><p>{profile.concept}</p></div><Flow/>{item.paragraphs.map((section,index)=><section className="learning-section" key={section.title}><span>{String(index+1).padStart(2,'0')}</span><div><h3>{section.title}</h3><p>{section.body}</p></div></section>)}<div className="learning-footer"><span>7 questions / {item.label}</span><Link className="primary button-link" to={`/understanding?topic=${item.slug}`}>Check My Understanding<ArrowRight size={16}/></Link></div></article>;
+}
+export function Quiz({topic}:{topic:Topic}) {
+  const [answers,setAnswers]=useState<Record<number,number>>({});const [submitted,setSubmitted]=useState(false);
+  const score=topic.questions.filter((question,index)=>question.correct===answers[index]).length;
+  return <div className="quiz"><div className="quiz-heading"><span className="eyebrow">{topic.label} / 7 questions</span><h2>{submitted?`${score} of 7 correct`:'Test the boundary, not just the vocabulary.'}</h2><p aria-live="polite">{Object.keys(answers).length} of 7 answered</p></div>{topic.questions.map((question,index)=><fieldset key={question.question}><legend><span>{String(index+1).padStart(2,'0')}</span>{question.question}</legend>{question.options.map((option,optionIndex)=><label className={answers[index]===optionIndex?'selected':''} key={option}><input type="radio" name={`question-${index}`} disabled={submitted} checked={answers[index]===optionIndex} onChange={()=>setAnswers(current=>({...current,[index]:optionIndex}))}/><span>{option}</span>{submitted&&question.correct===optionIndex&&<Check size={17}/>}</label>)}{submitted&&<p className="explanation"><strong>{answers[index]===question.correct?'Correct.':`Answer: ${question.options[question.correct]}.`}</strong> {question.explanation}</p>}</fieldset>)}<div className="quiz-actions">{submitted?<button className="secondary" onClick={()=>{setAnswers({});setSubmitted(false);}}><RotateCcw size={16}/>Try again</button>:<button className="primary" disabled={Object.keys(answers).length!==7} onClick={()=>setSubmitted(true)}>Check answers<ArrowRight size={16}/></button>}</div></div>;
+}
+export function Understanding({profile}:{profile:Profile}){const [params,setParams]=useSearchParams();const topics=learning(profile);const topic=topics.find(item=>item.slug===params.get('topic'))??topics[0];return <article className="knowledge"><div className="page-heading"><div><span className="eyebrow">Knowledge Base / Self-assessment</span><h1>Check My Understanding</h1></div></div><label className="topic-select">Learning topic<select value={topic.slug} onChange={event=>setParams({topic:event.target.value})}>{topics.map(item=><option key={item.slug} value={item.slug}>{item.label} / 7 questions</option>)}</select></label><Quiz key={topic.slug} topic={topic}/></article>;}

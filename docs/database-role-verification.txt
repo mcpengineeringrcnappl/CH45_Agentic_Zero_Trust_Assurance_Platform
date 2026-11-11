@@ -1,0 +1,1 @@
+Runtime role verified: application query allowed; schema DDL denied.

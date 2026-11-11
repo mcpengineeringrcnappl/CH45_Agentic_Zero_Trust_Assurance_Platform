@@ -1,0 +1,15 @@
+
+> mcp-ch45-agentic-zero-trust-assurance-platform@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-UD5QuU
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 74ms
+ ✓ src/learning.test.tsx (10 tests) 201ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:45:33
+   Duration  862ms (environment 48%, tests 20%, transform 14%, setup 10%, import 7%, worker 1%)
+

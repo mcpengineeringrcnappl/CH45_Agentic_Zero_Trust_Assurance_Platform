@@ -1,0 +1,1 @@
+"""Shared, bounded infrastructure for the MCP chapter companions."""
