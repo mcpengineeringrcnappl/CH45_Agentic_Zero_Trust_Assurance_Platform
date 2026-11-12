@@ -1,0 +1,72 @@
+{
+  "name": "mcp-learn-45",
+  "services": {
+    "learner-db": {
+      "image": "postgres:17-alpine",
+      "environment": {
+        "POSTGRES_DB": "companion_test",
+        "POSTGRES_USER": "learner",
+        "POSTGRES_PASSWORD": "synthetic-learner-only"
+      },
+      "tmpfs": [
+        "/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U learner -d companion_test"
+        ],
+        "interval": "2s",
+        "timeout": "3s",
+        "retries": 30
+      }
+    },
+    "check": {
+      "build": "./backend",
+      "image": "mcp-ch45-learner:local",
+      "user": "0:0",
+      "read_only": true,
+      "tmpfs": [
+        "/tmp"
+      ],
+      "init": true,
+      "working_dir": "/project/backend",
+      "volumes": [
+        "./:/project:ro",
+        "./docs:/evidence"
+      ],
+      "environment": {
+        "DATABASE_URL": "postgresql://learner:synthetic-learner-only@learner-db:5432/companion_test",
+        "TEST_DATABASE_URL": "postgresql://learner:synthetic-learner-only@learner-db:5432/companion_test",
+        "CHAPTER_PATH": "/project",
+        "PYTHONPATH": "/project/backend:/app",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUN_MIGRATIONS": "true",
+        "LANGSMITH_TRACING": "false",
+        "LANGCHAIN_TRACING_V2": "false"
+      },
+      "depends_on": {
+        "learner-db": {
+          "condition": "service_healthy"
+        }
+      },
+      "command": [
+        "python",
+        "-c",
+        "import hashlib, json, subprocess, sys, time\nfrom pathlib import Path\nimport xml.etree.ElementTree as ET\n\npaths = ['/project/backend/tests', '/project/backend/test_domain.py']\nstarted = time.monotonic()\nreport_path = Path(\"/evidence/learner-check.json\")\nreport = {\"chapter\": 45, \"status\": \"running\", \"selected_paths\": paths,\n          \"scope\": \"Deterministic chapter contracts and negative cases; no model-quality or production claim\",\n          \"source_sha256\": {str(path.relative_to(\"/project\")): hashlib.sha256(path.read_bytes()).hexdigest()\n                            for path in sorted(Path(\"/project/backend\").rglob(\"*.py\")) if \"__pycache__\" not in path.parts}}\nreport_path.write_text(json.dumps(report, indent=2) + \"\\n\")\ncommand = [sys.executable, \"-m\", \"pytest\", \"-q\", \"-p\", \"no:cacheprovider\", \"-o\",\n           \"asyncio_default_fixture_loop_scope=function\", \"--junitxml=/tmp/learner-results.xml\", *paths]\nreport[\"command\"] = command\ntry:\n    pass\n    result = subprocess.run(command, capture_output=True, text=True, timeout=300)\n    print(result.stdout)\n    print(result.stderr, file=sys.stderr)\n    cases = list(ET.parse(\"/tmp/learner-results.xml\").iter(\"testcase\")) if Path(\"/tmp/learner-results.xml\").is_file() else []\n    skipped = sum(case.find(\"skipped\") is not None for case in cases)\n    report.update(exit_code=result.returncode, tests=len(cases), skipped=skipped,\n                  failures=[{\"test\": case.get(\"name\"), \"detail\": (ET.tostring(case, encoding=\"unicode\"))[:6000]}\n                            for case in cases if case.find(\"failure\") is not None or case.find(\"error\") is not None])\n    passed = result.returncode == 0 and bool(cases) and skipped == 0\n    report[\"status\"] = \"passed\" if passed else \"incomplete\" if result.returncode == 0 else \"failed\"\n    report[\"next_step\"] = \"Explain the invariants and complete the independent exercise.\" if passed else \"Read the first failing assertion; check the source revision, overlay and fixture before changing code. Skipped or absent tests do not establish completion.\"\nexcept subprocess.TimeoutExpired:\n    passed = False\n    report.update(status=\"timeout\", next_step=\"Check database readiness and bounded worker shutdown; do not extend deadlines without diagnosing the blocked operation.\")\nexcept Exception as error:\n    passed = False\n    report.update(status=\"failed\", detail=str(error), next_step=\"Check the chapter-owned database initialization and test-report generation; no completion result was established.\")\nreport[\"seconds\"] = round(time.monotonic() - started, 3)\nreport_path.write_text(json.dumps(report, indent=2) + \"\\n\")\nprint(json.dumps({key: report[key] for key in (\"chapter\", \"status\", \"next_step\", \"seconds\")}))\nsys.exit(0 if passed else 1)\n"
+      ]
+    }
+  },
+  "networks": {
+    "default": {
+      "internal": true,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "${LEARN_SUBNET:-10.249.45.0/24}"
+          }
+        ]
+      }
+    }
+  }
+}

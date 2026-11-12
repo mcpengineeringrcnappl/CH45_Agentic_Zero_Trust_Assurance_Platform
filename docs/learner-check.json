@@ -1,0 +1,53 @@
+{
+  "chapter": 45,
+  "status": "passed",
+  "selected_paths": [
+    "/project/backend/tests",
+    "/project/backend/test_domain.py"
+  ],
+  "scope": "Deterministic chapter contracts and negative cases; no model-quality or production claim",
+  "source_sha256": {
+    "backend/companion/__init__.py": "84fca95327470d71ee62608ae669409f49d6598bfcdffeb161946f4c9f01ff92",
+    "backend/companion/adapter.py": "980f02f82e3f1c0cf95943b62aef7ae034d6c693b7732dff0aa55ee605a36395",
+    "backend/companion/api.py": "51b999d931215c959185a8bdfdbdeb499041d0fc7c26ee18d9a801f82a8f4fb7",
+    "backend/companion/config.py": "15caef715efe1bf43cf221b334f52a77550fc234102811f2d4b2154ca2502423",
+    "backend/companion/jobs.py": "e4a386ecc128f3754e6436b2e10340160d8a05508a06b64db38591306c66de17",
+    "backend/companion/mcp_server.py": "b9aa12cca59bc84154f77586645162cdb1ff5cf81cb2220e701b95137228be65",
+    "backend/companion/migrations.py": "474ee10be226274daacd3ed7f328cef7b37299d432d1e3441ca7d671605a41b7",
+    "backend/companion/models.py": "8d1e62679fee69d35509727e5636963733dd5294be0ec46094dc943e5fb4adbb",
+    "backend/companion/policy.py": "050f61c5e2dbceb16e28275b2a6937b0022b0154c11b2d86393e12c1c7a8da0b",
+    "backend/companion/retention.py": "161ec979d44a80e7305adab1fe87fc77cfad179f126a86d0bc6ff5a05f618fef",
+    "backend/companion/store.py": "49bfc3481f8c83eac7da1ddad2814c170e39fcb355efee3d22d593b27eeb3265",
+    "backend/companion/telemetry.py": "af789dcfd1b2d624b9db50e079697a5d30fd3f33a5bf7c317fc0468295ed3664",
+    "backend/domain.py": "7a07a12d6a0f43d802dfea731f7e17f41425524dd4c6e7d902cf7c882f845bdd",
+    "backend/domain_mcp.py": "362dca13abecc4d0e853780328a1c004c55c9f909efcaf837e9b9b6f44d21206",
+    "backend/manage_database.py": "c4793764647569e5c242c0bf27809ee3e5d49f06a5084701a766a5f7ec8b81f8",
+    "backend/review_agent.py": "9c9a7f708aee1ca804b50fc48e0d41ddf5d7c25ac3ccb59edeec433eb3f65958",
+    "backend/test_domain.py": "35ebc65fe057c27602bce3a04b1e58e4276cab9e713b7ca8fbca8e14e4a8b250",
+    "backend/tests/conftest.py": "795d80f733ac9af40a1e4a384bd07141a556d666922e184fa1ad95b03ace10d8",
+    "backend/tests/test_integration.py": "368925dfbae6e561011b2a48b4cf6ba96a950a92e415793198810332e5a4bdfc",
+    "backend/tests/test_lifecycle.py": "e762ee38d0fea1dbf1cc587bbb86c0b7f3e2300453a4fd571cea538a32b95e2b",
+    "backend/tests/test_policy.py": "1332f379cd106ea921648fdabb2d242d4866fd98242e8c5acb91e0a5556ec39a",
+    "backend/tests/test_retention.py": "08f51897ceebb8cfacd48ad7a9968dbee36e9a039c2e323fb714d886b5830a79",
+    "backend/verify_database_role.py": "3d1981dbfcf7ae0a174ffcef71bc7bd469029c4ea199ae84d80e6682eb7e859b"
+  },
+  "command": [
+    "/usr/local/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "asyncio_default_fixture_loop_scope=function",
+    "--junitxml=/tmp/learner-results.xml",
+    "/project/backend/tests",
+    "/project/backend/test_domain.py"
+  ],
+  "exit_code": 0,
+  "tests": 30,
+  "skipped": 0,
+  "failures": [],
+  "next_step": "Explain the invariants and complete the independent exercise.",
+  "seconds": 22.965
+}
